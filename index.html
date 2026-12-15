@@ -460,12 +460,13 @@ button:hover {
   </div>
 
   <div class="addon-group">
-
+    <!--
     <label class="addon-line">
       <input type="checkbox" id="kimono">
       <span class="checkmark"></span>
       <span class="addon-text">加購和服租借（租借費 500 元）</span>
     </label>
+    -->
 
     <label class="addon-line">
       <input type="checkbox" id="photo">
@@ -579,7 +580,7 @@ const emailEl = document.getElementById("email");
 const paycodeEl = document.getElementById("paycode");
 const hairStyleEl = document.getElementById("hairStyle");
 const makeupEl = document.getElementById("makeup");
-const kimonoEl = document.getElementById("kimono");
+//const kimonoEl = document.getElementById("kimono");
 const photoEl = document.getElementById("photo");
 
 const memberGirlEl = document.getElementById("memberGirl");
@@ -656,7 +657,7 @@ function resetForm(){
   hasShownHairOnlyHint = false;
 
   // ✅ checkbox
-  kimonoEl.checked = false;
+  //kimonoEl.checked = false;
   photoEl.checked = false;
 
   // ✅ 日期 / 時間
@@ -788,7 +789,7 @@ function prepareConfirm(){
   // ✅ 顯示用文字（重點🔥）  
   const hairText = hair === "none" ? "無" : hair;
   const makeupText = makeup === "none" ? "無" : makeup;
-  const kimono = kimonoEl.checked;
+  //const kimono = kimonoEl.checked;
   const photo = photoEl.checked;
   
   let memberText = "無";
@@ -813,7 +814,7 @@ function prepareConfirm(){
   if (makeupEl.value === "少女彩妝") total += 500;
   if (makeupEl.value === "華族彩妝") total += 1000;
   if (makeupEl.value === "公主彩妝") total += 1500;
-  if (kimonoEl.checked) total += 500;
+  //if (kimonoEl.checked) total += 500;
   
   let hasError = false;
 
@@ -892,8 +893,10 @@ function prepareConfirm(){
         </span>
       </p>      
       <p><span class="c-label">編髮</span>：${hairText}</p>
-      <p><span class="c-label">彩妝</span>：${makeupText}</p>     
+      <p><span class="c-label">彩妝</span>：${makeupText}</p>    
+      ${/*
       <p><span class="c-label">和服租借</span>：${kimono ? "有" : "無"}</p>
+      */""}
       <p><span class="c-label">攝影服務</span>：${photo ? "有" : "無"}</p>
       <p><span class="c-label">會員</span>：${memberText}</p>
       <p><span class="c-label">匯款後5碼</span>：${pay}</p>
@@ -931,7 +934,7 @@ function submit(){
   if (makeupEl.value === "少女彩妝") total += 500;
   if (makeupEl.value === "華族彩妝") total += 1000;
   if (makeupEl.value === "公主彩妝") total += 1500;
-  if (kimonoEl.checked) total += 500;
+  //if (kimonoEl.checked) total += 500;
   
   let membership = null;
   if(memberGirlEl.checked){
@@ -958,7 +961,8 @@ function submit(){
       paycode:paycodeEl.value,
       hair: hairStyleEl.value,
       makeup: makeupEl.value,      
-      kimono: kimonoEl.checked,   
+      //kimono: kimonoEl.checked,   
+      kimono: false,
       photo: photoEl.checked,
       membership: membership,              
       date:dateSelect.value,
@@ -1016,6 +1020,7 @@ function submit(){
   .finally(() => hideLoading());
 }
 
+/*
 // 和服
 kimonoEl.addEventListener("change", function(e) {
   if (this.checked) {
@@ -1025,6 +1030,7 @@ kimonoEl.addEventListener("change", function(e) {
     }
   }
 });
+*/
 
 // 攝影
 photoEl.addEventListener("change", function(e) {
@@ -1050,7 +1056,7 @@ function updatePrice() {
   if (makeupEl.value === "公主彩妝") total += 1500;
 
   /* 和服 */
-  if (kimonoEl.checked) total += 500;
+  //if (kimonoEl.checked) total += 500;
   
   const hasMember =
     memberGirlEl.checked ||
@@ -1080,7 +1086,7 @@ function updatePrice() {
 
 hairStyleEl.addEventListener("change", updatePrice);
 makeupEl.addEventListener("change", updatePrice);
-kimonoEl.addEventListener("change", updatePrice);
+//kimonoEl.addEventListener("change", updatePrice);
 photoEl.addEventListener("change", updatePrice);
 memberGirlEl.addEventListener("change", updatePrice);
 memberNobleEl.addEventListener("change", updatePrice);
